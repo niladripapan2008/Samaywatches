@@ -522,15 +522,21 @@ body{overflow-x:clip}
 /* ===== v2 additions: custom size, gender, big warranty popup, section photos, refer button ===== */
 .csrow{display:flex;gap:10px;align-items:center;margin:4px 0 10px}.csrow input{flex:1;min-width:0}
 .gendrow{margin:4px 0 10px!important}
-.wmodal{align-items:center}
-.panel.wbig{position:relative;width:min(94vw,780px);max-width:780px;max-height:88vh;overflow:auto;padding:34px 32px 26px}
-.wbig h2{font-size:clamp(1.6rem,4vw,2.1rem);margin:0 52px 10px 0}
-.wbig .wlead{font-size:1.15rem;margin:0 0 12px}
-.wbig .wtext{font-size:1.08rem;line-height:1.75;color:var(--muted)}
-.wbig .wx{position:absolute;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:5px 5px 11px var(--sh-d,#c2c9ce),-5px -5px 11px var(--sh-l,#fff)}
+.wmodal{display:flex;align-items:flex-start;justify-content:center;overflow:hidden;z-index:10000;padding:calc(env(safe-area-inset-top,0px) + 4vh) 14px 14px}
+body:has(.wmodal){overflow:hidden}
+.panel.wbig{display:flex;flex-direction:column;width:min(100%,720px);max-width:720px;max-height:min(82vh,calc(100dvh - 4vh - 28px));overflow:hidden;padding:0;margin:0;border-radius:20px;border-top:4px solid var(--brass);box-shadow:0 26px 60px -12px rgba(10,14,30,.55);animation:wDrop .38s cubic-bezier(.2,.9,.25,1.05) both;text-transform:none;letter-spacing:normal;font-weight:400;text-align:left}
+.wbig *{text-transform:none;letter-spacing:normal}
+.wbig .whead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 12px 24px;border-bottom:1px solid var(--line)}
+.wbig .whead h2{margin:0;font-size:clamp(1.4rem,4vw,1.9rem)}
+.wbig .wx{position:static;flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:5px 5px 11px var(--sh-d,#c2c9ce),-5px -5px 11px var(--sh-l,#fff)}
 .wbig .wx:active{box-shadow:inset 3px 3px 7px var(--sh-d,#c2c9ce),inset -3px -3px 7px var(--sh-l,#fff)}
-.wbig .cta{margin-top:18px}
-@media (max-width:600px){.wmodal{align-items:flex-end;padding:0}.panel.wbig{width:100%;max-width:none;box-sizing:border-box;max-height:92vh;margin:0;border-radius:22px 22px 0 0;padding:28px 20px calc(22px + env(safe-area-inset-bottom,0px))}}
+.wbig .wbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 24px}
+.wbig .wlead{font-size:1.15rem;margin:0 0 12px}
+.wbig .wtext{font-size:1.08rem;line-height:1.75;color:var(--muted);margin:0}
+.wbig .wfoot{flex:none;padding:12px 24px 18px;border-top:1px solid var(--line)}
+@keyframes wDrop{from{opacity:0;transform:translateY(-30px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:600px){.wmodal{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px}.wbig .whead{padding:14px 12px 10px 18px}.wbig .wbody{padding:14px 18px}.wbig .wfoot{padding:10px 18px calc(14px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.panel.wbig{animation:none}}
 .cs-multi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cs-multi img{aspect-ratio:4/3;object-fit:cover;height:100%}
 .cs-multi img:last-child:nth-child(odd){grid-column:1/-1}
@@ -538,15 +544,37 @@ body{overflow-x:clip}
 .secthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin:8px 0 10px}
 .secthumb{position:relative}.secthumb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
 .secthumb .btn{position:absolute;top:4px;right:4px;min-width:0;padding:2px 8px;min-height:30px}
+
+/* ===== header fits every phone: the three-line menu button is always visible ===== */
+.bar .burger,.tools{flex:none}
+@media (max-width:430px){
+ .bar{padding-left:12px;padding-right:12px;gap:8px}
+ .logo{min-width:0;flex:1 1 0;overflow:hidden;gap:8px}
+ .logo .mark{width:42px;height:42px;flex:none}
+ .logo span{min-width:0;overflow:hidden}
+ .logo b{font-size:1.15rem;letter-spacing:.12em;white-space:nowrap}
+ .logo small{font-size:.54rem;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tools{gap:6px}
+ .bar .theme,.bar .burger{width:38px;height:38px;min-width:38px}
+ .bar .burger{padding:0;display:grid;place-items:center;font-size:1.15rem;line-height:1}
+}
+@media (max-width:350px){
+ .bar{padding-left:8px;padding-right:8px;gap:6px}
+ .logo small{display:none}
+ .logo .mark{width:34px;height:34px}
+ .logo b{font-size:1rem}
+ .tools{gap:4px}
+ .bar .theme,.bar .burger{width:34px;height:34px;min-width:34px}
+}
 </style>
-<link rel="preload" href="app.js?v=otp7" as="script">
+<link rel="preload" href="app.js?v=otp8" as="script">
 </head><body>
 <div id="root"></div>
 <script type="application/json" id="samay-data" data-keep>{"products": [{"id": 1, "name": "Hooghly Chronograph", "cat": "Minimalistic", "price": 48500, "disc": 30, "color": "#1b2440", "strap": "#5a3b22", "desc": "Named for the river that shaped our city. A hand-finished steel case, a deep indigo dial and a leather strap stitched by hand.", "sizes": [32, 35, 38], "specs": {"movement": "Japanese Miyota movement", "case": "Stainless steel", "warranty": "2 years on the movement, 1 year on case colour", "extra": []}}, {"id": 2, "name": "Howrah Automatic", "cat": "Minimalistic", "price": 62000, "disc": 10, "color": "#2f3b3a", "strap": "#222", "desc": "Self-winding and built to last, inspired by the iron grace of the Howrah Bridge. Sapphire crystal, 40-hour power reserve.", "sizes": [32, 35, 38], "specs": {"movement": "Japanese Miyota movement", "case": "Stainless steel", "warranty": "2 years on the movement, 1 year on case colour", "extra": []}}, {"id": 3, "name": "Maidan Slim", "cat": "Minimalistic", "price": 27500, "disc": 0, "color": "#e8e1d0", "strap": "#8b5e3c", "desc": "As calm as an evening on the Maidan. An ultra-thin dress watch with a quiet ivory dial, finished by hand."}, {"id": 4, "name": "Rosogolla Rose", "cat": "Minimalistic", "price": 31800, "disc": 10, "color": "#f1d9d2", "strap": "#c9a37e", "desc": "Soft, sweet and unmistakably Bengali. A rose-gold tone case, a blush dial and a mesh bracelet polished by hand."}, {"id": 5, "name": "Victoria Moonphase", "cat": "Minimalistic", "price": 54900, "disc": 0, "color": "#14213d", "strap": "#b08d57", "desc": "A midnight-blue dial with a moonphase, inspired by moonlit nights over the Victoria Memorial."}, {"id": 6, "name": "Park Street Diver", "cat": "Minimalistic", "price": 39900, "disc": 0, "color": "#0e3b43", "strap": "#111", "desc": "Bold, bright and made for the city that never sleeps. 200 m water resistant with a luminous bezel."}, {"id": 7, "name": "Ganga Skeleton", "cat": "Minimalistic", "price": 71000, "disc": 0, "color": "#222a35", "strap": "#3a2a1d", "desc": "An open-worked dial that lets you watch the movement flow like the river it is named after."}, {"id": 8, "name": "SAMAY Aitijya : Heritage of Kolkata.", "cat": "Heritage", "price": 1999, "disc": 0, "color": "#f3e7c4", "strap": "#6b4a2b", "desc": "A tribute to the City of Joy, worn on the wrist. This watch carries a dial that captures Kolkata\u2019s timeless character. The Howrah Bridge and Victoria Memorial are illustrated in fine detail, and a yellow taxi and a tram sit at the 3 and 9 o\u2019clock positions. Elegant bengali numerals give a test of bengal , and a finely textured concentric finish gives it depth and a soft, rich glow.\n\nMade for those who carry Kolkata with them, SAMAY (\u201ctime\u201d in Bengali) turns each moment into a piece of heritage.", "sizes": [32], "specs": {"movement": "Japanese Miyota 2035 Movement", "case": "Stainless steel", "warranty": "2 years on the movement, 1 year on case colour", "warrantyInfo": "", "extra": []}, "img": "media/m-555edc40ad.jpg", "imgs": ["media/m-555edc40ad.jpg", "media/m-8c418451a2.jpg", "media/m-ab43de5ad4.jpg", "media/m-70c4affc12.jpg"], "variants": [], "custom": {"on": false}}], "cols": ["Minimalistic", "Heritage"], "accs": [{"id": 101, "name": "Signature Gift Box", "kind": "Gift box", "price": 1200, "disc": 0, "desc": "A keepsake box tied with a brass-toned ribbon, made to present a SAMAY with love."}, {"id": 102, "name": "Hand-stitched Leather Strap", "kind": "Watch strap", "price": 2800, "disc": 0, "desc": "Full-grain leather, stitched by hand and finished with a stainless steel buckle."}, {"id": 103, "name": "Microfibre Watch Cloth", "kind": "Watch cloth", "price": 350, "disc": 0, "desc": "A soft, lint-free cloth that keeps the case and crystal shining."}, {"id": 104, "name": "Heritage Watch Box", "kind": "Watch box", "price": 1800, "disc": 10, "desc": "A lined wooden box with a cushioned pillow, for safe keeping at home or on the road."}], "content": {}, "videos": {}, "colMedia": {"All": {"img": "media/m-555edc40ad.jpg"}, "Minimalistic": {"video": "media/m-fcbcddec1c.mp4"}}, "social": {}, "notices": [], "sections": [], "bar": {"text": "", "hidden": false}, "vcrops": {}, "hero": {"imgs": []}}</script>
 <script data-keep="" src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script data-keep="" src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script>
-(function(){var done=0,go=function(){if(done++)return;var s=document.createElement("script");s.src="app.js?v=otp7";document.body.appendChild(s)};
+(function(){var done=0,go=function(){if(done++)return;var s=document.createElement("script");s.src="app.js?v=otp8";document.body.appendChild(s)};
 var cache=function(){try{return JSON.parse(localStorage.getItem("samay_remote_cache"))}catch(e){return null}};
 var t=setTimeout(function(){if(!window.__REMOTE)window.__REMOTE=cache();go()},4500);
 fetch("/api/data",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&typeof d==="object"){window.__REMOTE=d;try{localStorage.setItem("samay_remote_cache",JSON.stringify(d))}catch(e){}}else if(!window.__REMOTE)window.__REMOTE=cache()},function(){window.__REMOTE=cache()}).then(function(){clearTimeout(t);go()});})();
